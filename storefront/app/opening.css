@@ -1,0 +1,49 @@
+.opening,.paper,.veil{position:fixed;inset:0;overflow:hidden;z-index:5}
+.opening{display:grid;place-items:center;isolation:isolate}
+.paper{background:#fffdf8;display:grid;align-items:center}
+.paper svg{width:100%;height:32svh;fill:none;stroke:#07543f;stroke-width:1.25}
+.paper path{stroke-dasharray:1;stroke-dashoffset:1;animation:needle .92s linear forwards}
+@keyframes needle{45%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.stamp{display:block;width:100%;position:relative;filter:drop-shadow(0 2px 2px #0003)}
+.stamp svg{width:100%;display:block;overflow:visible}
+.seal{stroke:url(#gilt);fill:url(#jade);stroke-width:4}
+.inside{fill:none;stroke:#efcd7e;stroke-width:1.8}
+/* The first paint and the measured flight share the same centre and size. */
+.loading header .brand:not([style]){z-index:7;transform:none}
+.loading .brand:not([style]) .stamp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(68vw,32vw + 94px,56vh,510px);font-size:min(68vw,32vw + 94px,56vh,510px)}
+.loading .stamp{will-change:transform;font-size:clamp(96px,7.3vw,114px)}
+@media(max-width:1140px){.loading .stamp{font-size:clamp(82px,24vw,96px)}}
+.loading .seal{stroke-dasharray:1;animation:sew .46s .42s both}
+@keyframes sew{0%{stroke-dashoffset:1;stroke:#07543f;fill-opacity:0}60%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+.loading .inside,.loading .wordmark path{transform-box:fill-box;transform-origin:center;animation:land .36s .78s both}
+.loading .wordmark path:nth-child(2){animation-delay:.855s}
+.loading .wordmark path:nth-child(3){animation-delay:.93s}
+.loading .wordmark path:nth-child(4){animation-delay:1.005s}
+.stamp span,.stamp i{display:none}
+.loading .stamp span{display:block;position:absolute;top:106%;left:0;width:100%;text-align:center;font:.052em Georgia;letter-spacing:.38em;text-transform:uppercase;color:#073b2b;animation:land .35s 1.15s both,vanish .2s 1.89s forwards}
+.loading .stamp i{position:absolute;right:0;top:-5%;display:grid;place-items:center;color:#a27023;background:#fff6de;width:10%;aspect-ratio:1;border:.5px solid #c59946;border-radius:50%;font:.07em Georgia;animation:land .29s 1.45s both,vanish .2s 2.1s forwards}
+@keyframes land{0%{opacity:0;transform:scale(.66,1.45) translateY(-10%)}65%{opacity:1;transform:scale(1.05,.93)}100%{opacity:1;transform:none}}
+@keyframes vanish{to{opacity:0}}
+.veil{height:143svh;transform:translateY(-151svh);z-index:6;will-change:transform;overflow:visible}
+@keyframes curtainLight{from{opacity:.15;transform:translate3d(-30%,0,0)}to{opacity:.4;transform:translate3d(30%,0,0)}}
+.veil::after{content:"";position:absolute;inset:11% 0;background:linear-gradient(105deg,transparent 30%,#ffedbe40 48%,transparent 67%);animation:curtainLight 2.3s ease-in-out infinite alternate;pointer-events:none}
+.woven-field{position:absolute;inset:0;overflow:hidden;background:#012d22;clip-path:polygon(0 5%,15% 2.7%,30% 1.6%,50% 1%,70% 1.6%,85% 2.7%,100% 5%,100% 95%,85% 97.3%,70% 98.4%,50% 99%,30% 98.4%,15% 97.3%,0 95%)}
+.woven-field::before{content:"";position:absolute;inset:-4%;background:url(/emerald-backdrop.webp) center top/100% 124% no-repeat;animation:billow 2.6s ease-in-out infinite alternate}
+@keyframes billow{from{transform:translateX(-2%) skewX(-1deg)}to{transform:translateX(2%) skewX(1deg)}}
+.gold-band{position:absolute;left:-4%;width:108%;height:19svh;background:url(/emerald-backdrop.webp) center 96%/auto 680% repeat-x;clip-path:ellipse(76% 50% at 50% 50%)}
+.gold-band:first-child{top:5svh;transform:rotate(180deg)}
+.gold-band:last-child{bottom:3svh}
+.loading .stamp i::after{content:"";position:absolute;inset:0;border:.5px solid #be913f;border-radius:50%;animation:ripple .43s 1.6s both}
+@keyframes ripple{from{transform:scale(.8);opacity:1}to{transform:scale(2.15);opacity:0}}
+.selvedge,.lower-hem{position:absolute;width:100%;height:14svh;z-index:1;pointer-events:none;overflow:visible}
+.selvedge{top:0}
+.lower-hem{bottom:-4svh}
+@media(max-width:740px){.woven-field::before{background-size:auto 124%}.selvedge,.lower-hem{width:180%;left:-40%}}
+.skip{position:fixed;bottom:16px;right:16px;background:#052c24ec;color:white;border-radius:24px;padding:0 18px;z-index:8}
+.fold{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+main[data-covered=true] :is(aside>*,.title){visibility:hidden}
+
+
+.curtain-silk{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.draped .curtain-silk{visibility:visible}
+.draped :is(.woven-field,.selvedge,.lower-hem),.veil.draped::after{display:none}

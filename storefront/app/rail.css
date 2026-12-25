@@ -1,0 +1,97 @@
+.layn-rail{
+ position:relative;isolation:isolate;overflow:hidden;color:#112e25;
+ background:linear-gradient(174deg,#fffefa 56%,#efebe2 85%,#fffcf7);
+ height:calc(100svh - var(--strip));min-height:480px
+}
+.rail-title{position:absolute;right:var(--gutter);top:var(--section-pad);text-align:right;pointer-events:none;z-index:1}
+.rail-title>div{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#866231;font-weight:bold}
+.rail-title>div:before{content:"";display:inline-block;width:36px;border-top:1px solid #ba925c;margin:0 10px 3px}
+.rail-title h2{font-size:min(5.2vw,8.9svh);margin:.13em 0;letter-spacing:-.066em;line-height:1}
+.rail-title h2 span{background:linear-gradient(115deg,#af7739,#633218);background-clip:text;color:transparent}
+.rail-title p{font-size:clamp(13px,1.12vw,20px);margin:0;color:#645747}
+.rail-line{position:absolute;inset:15% 0 7%;touch-action:pan-y;user-select:none;cursor:grab}
+.rail-line:before{
+ content:"";position:absolute;left:-3%;top:6.55%;width:106%;height:clamp(6px,.92svh,12px);
+ background:linear-gradient(#634217,#eed499 15%,#fff5ce 30%,#b99552 48%,#553419 85%,#977249);
+ box-shadow:0 3px 5px #49290c30;transform-origin:0 0;transform:skewY(var(--slope,4deg))
+}
+.rail-line canvas{width:100%;height:100%;pointer-events:none;filter:drop-shadow(5px 6px 4px #24170628)}
+.rail-line button{position:absolute;left:0;top:0;color:#10261f;padding:0}
+.rail-line button img{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.rail-line button span{
+ position:absolute;left:65%;top:19%;transform:rotate(-9deg) scale(.7);pointer-events:none;
+ background:#fffef8;color:#112b20;border:1px solid #c7a87161;font-size:clamp(12px,1.05vw,18px);text-align:left;
+ font-weight:bold;line-height:1.35;padding:.55em 1.15em .55em 1.6em;opacity:0;transition:.18s;
+ box-shadow:1px 6px 14px #23181036;border-radius:3px
+}
+.rail-line button span:before{content:"";position:absolute;left:6%;top:38%;border-radius:50%;border:2px solid #be9a59;width:5px;height:5px}
+.rail-line button:last-child span{left:auto;right:32%;transform-origin:right}
+.rail-line button[data-brushed] span{opacity:1;transform:rotate(-9deg) scale(1)}
+.rail-filter,.rail-filter>div,.fit-switch,.fit-sizes,.fit-actions,.fit-controls{display:flex;align-items:center;gap:6px}
+.rail-filter{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);max-width:96%;z-index:15}
+.rail-filter>div,.rail-filter>button{background:#fffdf7;box-shadow:0 5px 23px #321c0917;border-radius:40px}
+.rail-filter>div{overflow:auto;scrollbar-width:none;padding:4px}
+.rail-filter button,.fit-copy button,.fit-controls button{padding:0 1.1em;border-radius:30px;font-size:clamp(13px,1vw,16px);font-weight:bold}
+.rail-filter>button{font-size:21px;padding:0;min-width:44px}
+.rail-filter button:hover,.fit-copy button:hover,.fit-controls button:hover{color:#804418;background:#faeacc}
+.rail-filter button[aria-pressed=true],.fit-copy button[aria-pressed=true],.fit-actions button:first-child{background:#073f32;color:#fff6df}
+.layn-rail :focus-visible{outline:2px solid #b38e4d;outline-offset:-2px}
+.rail-filter sup{opacity:.7;margin-left:5px}
+body:has(.fitting[open]){overflow:hidden}
+dialog.fitting{padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;border:none;border-radius:0;background:#fffdf5dc;color:#143328}
+dialog.fitting::backdrop{background:#fffaf336;backdrop-filter:blur(5px)}
+dialog.fitting[open]{display:flex;justify-content:center;align-items:center;gap:7vw;animation:rail-open .35s ease-out}
+@keyframes rail-open{from{opacity:0}to{opacity:1}}
+.fit-controls{position:absolute;right:4%;top:3%;z-index:2}
+.fit-controls button,.fit-copy button{background:#fffefa;border:1px solid #d9cdb7}
+.fit-turn{width:min(40vw,42svh);height:82svh;perspective:1200px;padding:0}
+.fit-turn span{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.3,.05,.21,1);transform-origin:center 4%;animation:unhook .88s ease-out}
+@keyframes unhook{0%{rotate:-8deg;scale:.72}48%{rotate:5deg}78%{rotate:-1.7deg}100%{rotate:0deg;scale:1}}
+.fit-turn[data-back=true] span{transform:rotateY(180deg)}
+.fit-turn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;filter:drop-shadow(8px 18px 14px #34160322)}
+.fit-turn img+img{transform:rotateY(180deg)}
+.fit-copy{width:min(38vw,480px)}
+.fit-copy h2{font-size:min(4.6vw,8svh);letter-spacing:-.06em;line-height:1;margin:.2em 0}
+.fit-price{color:#835024;font-size:20px;font-weight:bold}
+.fit-copy p{max-width:33ch;line-height:1.5}
+.fit-label,.fit-note,.fit-copy>div:first-child{font-size:13px;color:#72502a}
+.fit-label{margin:18px 0 8px}
+.fit-sizes button{padding:0;min-width:0;width:44px}
+.fit-actions{margin:20px 0 10px}
+.fit-actions button:first-child{min-width:160px}
+.fit-actions button:first-child:disabled{background:#ede9e0;color:#695c4b;cursor:default}
+.fit-actions button+button{font-size:22px;padding:0;width:44px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .rail-title{left:var(--gutter)}
+ .rail-title h2{font-size:min(8.5vw,7svh);margin:.27em 0}
+ .rail-title p{font-size:13px;line-height:1.4}
+ .rail-line{top:15%;bottom:7%}
+ .rail-filter{width:96%;gap:4px}
+ .rail-filter>div{gap:0}
+ .rail-filter button{padding:0 12px}
+ .rail-line button span{left:28%}
+ dialog.fitting[open]{flex-direction:column;gap:1svh;justify-content:flex-start;padding:56px 4vw 20px}
+ .fit-controls{top:6px}
+ .fit-copy{width:min(95%,400px);text-align:center}
+ .fit-turn{width:100%;height:clamp(190px,calc(100dvh - 380px),53dvh);flex:none}
+ .fit-copy h2{font-size:clamp(27px,7vw,44px)}
+ .fit-copy p{display:none}
+ .fit-switch,.fit-actions,.fit-sizes{justify-content:center}
+ .fit-switch,.fit-actions,.fit-label{margin:8px 0 4px}
+ .fit-price{font-size:16px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .layn-rail{min-height:320px}
+ .rail-title{top:3%;display:flex;gap:12px;align-items:center;justify-content:flex-end}
+ .rail-title h2{font-size:clamp(22px,6.8svh,36px)}
+ .rail-title p{display:none}
+ .rail-line{top:15%;bottom:12%}
+ .rail-filter{bottom:1.5%}
+ dialog.fitting[open]{flex-direction:row;padding:50px 3vw 5px;justify-content:center;gap:3vw}
+ .fit-copy{width:46vw}
+ .fit-turn{width:36vw;height:80svh}
+ .fit-copy h2{font-size:26px}
+ .fit-copy p{display:none}
+ .fit-label,.fit-actions,.fit-switch{margin:3px 0}
+ .fit-controls{top:2px}
+}

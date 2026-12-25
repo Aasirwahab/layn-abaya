@@ -1,0 +1,82 @@
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+const pw=createRequire(import.meta.url)(process.env.PW_DRIVER||'playwright-core')
+for(const [name,width,height] of [['chrome',1280,720],['chrome',1024,768],['chrome',390,844],['webkit',768,1024],['firefox',1440,900],['msedge',844,390],['chrome',320,568]]){
+ if(process.argv.length>2&&!process.argv.includes(String(width)))continue
+ const browser=await (pw[name]||pw.chromium).launch(pw[name]?{}:{channel:name})
+ try{
+ const page=await browser.newPage({viewport:{width,height},hasTouch:width<1000})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('http://127.0.0.1:3218/',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.revealed')
+ const g=page.locator('#gallery')
+ if(width===1280){
+   await page.getByRole('button',{name:'Gallery',exact:true}).click()
+   await page.waitForTimeout(1600)
+ }else await g.evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+ await page.waitForSelector('.runway-model:visible')
+ await g.locator('.palace').evaluate(img=>img.decode())
+ assert.equal(await g.locator('.runway-model').count(),4)
+ const next=g.getByLabel('Next design')
+ const prev=g.getByLabel('Previous design')
+ const wait=async()=>{
+   await page.waitForTimeout(850)
+   await g.locator('.gallery-info[data-moving=false]').waitFor()
+   await page.waitForTimeout(280)
+ }
+ await page.screenshot({path:'proof/occasion-'+width+'.jpg',quality:92})
+ if(width<1000)await next.tap()
+ else await next.click()
+ await wait()
+ const title=()=>g.locator('h3').innerText()
+ assert.ok(Math.abs((await g.boundingBox()).y)<2)
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+ console.log(name,width,await title())
+ assert.equal(await title(),'Ruby Lehenga')
+ const navBox=await g.locator('.gallery-nav').boundingBox()
+ const buyBox=await g.locator('.gallery-buy').boundingBox()
+ assert.ok(navBox.x+navBox.width<=buyBox.x)
+ await page.screenshot({path:'proof/occasion-ruby-'+width+'.jpg',quality:92})
+ if(width===1280||width===390){
+   const k=['Teal','Bridal','Ruby','Blush']
+   const start=k.indexOf((await title()).split(' ')[0])
+   for(let i=1;i<=start+1;i++)await prev.click()
+   await wait()
+   assert.equal(await title(),'Blush Cape Gown')
+   await page.keyboard.press('ArrowRight')
+   await wait()
+   assert.equal(await title(),'Teal Kaftan')
+   await page.mouse.move(width*.75,height*.46)
+   await page.mouse.down()
+   await page.mouse.move(width*.61,height*.46,{steps:5})
+   await page.screenshot({path:'proof/occasion-sweep-'+width+'.jpg',quality:92})
+   await page.mouse.move(width*.25,height*.46,{steps:10})
+   await page.waitForTimeout(150)
+   await page.mouse.up()
+   await wait()
+   assert.notEqual(await title(),'Teal Kaftan')
+   const zoom=g.locator('[aria-pressed]')
+   await zoom.click()
+   await page.waitForTimeout(600)
+   await page.screenshot({path:'proof/occasion-detail-'+width+'.jpg',quality:92})
+   assert.equal(await zoom.getAttribute('aria-pressed'),'true')
+   await zoom.click()
+ }
+ const style=page.locator('.styling')
+ await style.evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+ await page.waitForTimeout(650)
+ assert.equal(await style.locator('.runway').evaluate(el=>getComputedStyle(el).pointerEvents),'auto')
+ assert.equal(await style.locator('.runway').evaluate(el=>getComputedStyle(el,'::after').content),'none')
+ const button=style.getByLabel('Next look',{exact:true})
+ if(width<1000)await button.tap()
+ else await button.click()
+ await page.waitForSelector('.styling[data-style="2"][data-turning=false]')
+ await page.screenshot({path:'proof/restored-'+width+'.jpg',quality:92})
+ await style.getByLabel('Previous look',{exact:true}).click()
+ await page.waitForSelector('.styling[data-style="1"][data-turning=false]')
+ assert.deepEqual(errors,[])
+ console.log('passed',width)
+ }catch(e){console.log(width,e.message.slice(0,350));process.exitCode=1}
+ finally{await browser.close()}
+}

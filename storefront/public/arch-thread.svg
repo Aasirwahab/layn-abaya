@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 106" width="80" height="106">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#a36b27"/><stop offset=".43" stop-color="#fff3bc"/><stop offset="1" stop-color="#c39246"/>
+    </linearGradient>
+    <path id="leaf" d="M0 -9 Q-1 -6 -4 -4 L-1 -1 Q0 -3 0 -6 Q0 -3 1 -1 L4 -4 Q1 -6 0 -9Z"/>
+    <g id="bloom" fill="url(#metal)">
+      <use href="#leaf"/><use href="#leaf" transform="rotate(90)"/>
+      <use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/>
+      <circle r="1.4"/>
+    </g>
+  </defs>
+  <use href="#bloom" x="20" y="26"/>
+  <use href="#bloom" x="60" y="79"/>
+</svg>

@@ -1,0 +1,68 @@
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+const pw=createRequire(import.meta.url)(process.env.PW_DRIVER||'playwright-core')
+for(const [name,width,height] of [['chrome',1280,720],['chrome',390,844],['webkit',768,1024],['firefox',1440,900],['chrome',320,568],['msedge',844,390]]){
+ if(process.argv.length>2&&!process.argv.includes(String(width)))continue
+ const browser=await (pw[name]||pw.chromium).launch(pw[name]?{}:{channel:name})
+ try{
+ const page=await browser.newPage({viewport:{width,height},hasTouch:width<1000})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('http://127.0.0.1:3218/',{waitUntil:'domcontentloaded'})
+ await page.waitForSelector('.revealed')
+ const g=page.locator('#all-abayas')
+ if(width===1280)await page.getByRole('button',{name:'Shop all',exact:false}).click()
+ else await g.evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+ const wait=()=>page.waitForTimeout(name==='firefox'?2200:1050)
+ await wait()
+ await g.locator('.arc-card[data-front=true] img').evaluate(el=>el.decode())
+ await page.screenshot({path:'proof/arc-'+width+'.jpg',quality:92})
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width)
+ const center=g.locator('[data-front=true]')
+ const button=text=>g.getByRole('button',{name:text,exact:true})
+ assert.match(await center.innerText(),/Dalia/)
+ const next=button('Next abaya')
+ if(width<1000)await next.tap()
+ else await next.click()
+ await wait()
+ assert.match(await center.innerText(),/Lina/)
+ await button('Evening').click()
+ await wait()
+ assert.equal(await g.locator('.arc-card').count(),3)
+ await button('Previous abaya').click()
+ await wait()
+ assert.match(await center.innerText(),/Reem/)
+ await g.getByLabel('Colour').selectOption('Sage')
+ await wait()
+ assert.equal(await g.locator('.arc-card').count(),1)
+ assert.match(await center.innerText(),/Rima/)
+ await button('All').click()
+ await wait()
+ await g.getByLabel('Price').selectOption('low')
+ await wait()
+ assert.match(await center.innerText(),/Mira/)
+ if(width===1280||width===390){
+   const box=await center.boundingBox()
+   const x=width*.5,y=box.y+box.height*.42
+   await page.mouse.move(x,y)
+   await page.mouse.down()
+   await page.mouse.move(x-box.width*.61,y,{steps:10})
+   await page.waitForTimeout(130)
+   await page.mouse.up()
+   await wait()
+   assert.match(await center.innerText(),/Dana/)
+   await button('Save Dana').click()
+   await button('Add Dana to bag').click()
+   assert.match(await page.locator('dialog').innerText(),/Dana Abaya/)
+   await page.getByLabel('Close',{exact:true}).click()
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+   await page.getByLabel('Saved',{exact:true}).click()
+   await page.locator('dialog .item').first().click()
+   await wait()
+   assert.match(await center.innerText(),/Dana/)
+ }
+ assert.deepEqual(errors,[])
+ console.log('passed',name,width)
+ }catch(e){console.log(width,e.message.slice(0,350));process.exitCode=1}
+ finally{await browser.close()}
+}
