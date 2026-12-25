@@ -29,7 +29,7 @@ const looks=[
   gloss: ['plum','burgundy'].includes(key) ? .18 : ['champagne','ivory'].includes(key) ? .92 : .57,
   pale:key==='champagne'||key==='ivory',
   preview:'/portraits/'+name.toLowerCase()+'-'+key+'.webp',
-  model:'/'+name.toLowerCase()+'-'+key+'.png',cloth:'/'+(key==='black'?'midnight-black':key)+'-backdrop.webp'}))
+  model:'/'+name.toLowerCase()+'-'+key+'.webp',cloth:'/'+(key==='black'?'midnight-black':key)+'-backdrop.webp'}))
 const catalogue=[...looks,...edit,...railItems,...reels]
 const nav=['Collections','Style the look','Gallery','All Abayas','The rail','Reels','Evening','Fit guide']
 const announcements=[
@@ -102,7 +102,7 @@ function hemPose(travel:number,back:boolean){
   return {'--skirt':swing(back ? .04 : .19,22),'--train':swing(back ? .15 : 0,28)}
 }
 export default function Preview(){
-  for(const href of [looks[1].model,'/braid.png','/fold-normal.png'])preload(href,{as:'image',fetchPriority:'high'})
+  for(const href of [looks[1].model,'/braid.webp','/fold-normal.png'])preload(href,{as:'image',fetchPriority:'high'})
   const [intro,setIntro]=useState(true)
   const [uncovered,setUncovered]=useState(false)
   const uncover=useCallback(()=>setUncovered(true),[])

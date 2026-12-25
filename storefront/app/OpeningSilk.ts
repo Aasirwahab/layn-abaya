@@ -200,7 +200,7 @@ export function hangSilk(veil:HTMLElement,ready:()=>void){
   }
   const source=document.querySelector<HTMLImageElement>('img.source[src="/emerald-backdrop.webp"]')!
   const braid=new Image()
-  braid.src='/braid.png'
+  braid.src='/braid.webp'
   const stopped=()=>disposed
   const linked=link(gl,program,vertex,fragment,stopped)
   const uniform=(name:string)=>gl.getUniformLocation(program,name)

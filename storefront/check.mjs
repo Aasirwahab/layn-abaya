@@ -92,7 +92,7 @@ try{
    assert.equal(await chips.nth(i).getAttribute('aria-pressed'),'true')
    assert.equal(await page.locator('.cloth').getAttribute('src'),'/'+keys[i]+'-backdrop.webp')
    await page.screenshot({path:'proof/'+keys[i]+'.jpg',quality:88})
-   assert((await page.locator('.figure').getAttribute('src')).endsWith(keys[i]+'.png'))
+   assert((await page.locator('.figure').getAttribute('src')).endsWith(keys[i]+'.webp'))
  }
  await page.locator('.swatches').evaluate(el=>{const buttons=el.querySelectorAll('[aria-pressed]');for(const i of [1,5,3])buttons[i].click()})
  await settle(3)
