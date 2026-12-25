@@ -1,7 +1,7 @@
 .moods{
   --label:clamp(35px,5.2svh,54px);
-  padding:var(--section-pad) var(--gutter);
-  background:linear-gradient(180deg,#fffefa,#fdfaf3 83%,#f7efdf);
+  padding:var(--section-pad) var(--gutter) calc(var(--section-pad) - 1.2svh);
+  background:var(--paper);
   color:#102e25;
   outline:none;
 }

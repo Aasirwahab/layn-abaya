@@ -5,11 +5,12 @@ main{
   position:relative;isolation:isolate;
   --strip:clamp(27px,3.6svh,36px);
   --gutter:clamp(20px,4vw,112px);
-  --section-pad:clamp(24px,3.5svh,48px);
+  --section-pad:clamp(28px,4svh,56px);
+  --paper:#fffdf8;
   --section-gap:clamp(18px,2.7svh,38px);
 }
 @media(max-width:720px){
-  main{--gutter:clamp(16px,5vw,30px);--section-pad:clamp(20px,2.9svh,30px);--section-gap:18px}
+  main{--gutter:clamp(16px,5vw,30px);--section-pad:clamp(24px,3.4svh,34px);--section-gap:18px}
 }
 @media(max-height:610px) and (orientation:landscape){
   main{--section-pad:16px;--section-gap:12px}

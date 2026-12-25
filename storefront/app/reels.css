@@ -1,6 +1,6 @@
 .reel-room{
- --film-width:min(21vw,38.5svh);display:flex;flex-direction:column;justify-content:space-between;
- position:relative;overflow:hidden;color:#102e26;background:#fffdf8;
+ --film-width:min(24vw,38.5svh);display:flex;flex-direction:column;justify-content:space-between;
+ position:relative;overflow:hidden;color:#102e26;background:var(--paper);
  min-height:calc(100svh - var(--strip));padding:var(--section-pad) 0
 }
 .reel-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 var(--gutter) var(--section-gap)}

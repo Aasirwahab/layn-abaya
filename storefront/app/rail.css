@@ -1,6 +1,6 @@
 .layn-rail{
  position:relative;isolation:isolate;overflow:hidden;color:#112e25;
- background:linear-gradient(174deg,#fffefa 56%,#efebe2 85%,#fffcf7);
+ background:linear-gradient(180deg,var(--paper) 56%,#efebe2 82%,var(--paper));
  height:100svh;min-height:480px
 }
 .rail-title{position:absolute;right:var(--gutter);top:var(--section-pad);text-align:right;pointer-events:none;z-index:1}
@@ -28,7 +28,7 @@
 .rail-line button:last-child span{left:auto;right:32%;transform-origin:right}
 .rail-line button[data-brushed] span{opacity:1;transform:rotate(-9deg) scale(1)}
 .rail-filter,.rail-filter>div,.fit-switch,.fit-sizes,.fit-actions,.fit-controls{display:flex;align-items:center;gap:6px}
-.rail-filter{position:absolute;bottom:2.5%;left:50%;transform:translateX(-50%);max-width:96%;z-index:15}
+.rail-filter{position:absolute;bottom:var(--section-pad);left:50%;transform:translateX(-50%);max-width:96%;z-index:15}
 .rail-filter>div,.rail-filter>button{background:#fffdf7;box-shadow:0 5px 23px #321c0917;border-radius:40px}
 .rail-filter>div{overflow:auto;scrollbar-width:none;padding:4px}
 .rail-filter button,.fit-copy button,.fit-controls button{padding:0 1.1em;border-radius:30px;font-size:clamp(13px,1vw,16px);font-weight:bold}

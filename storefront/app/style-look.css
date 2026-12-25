@@ -1,8 +1,8 @@
 .styling{
   --bar:clamp(64px,10svh,92px);
   display:grid;grid-template-columns:60% 40%;height:clamp(600px,100svh,1180px);
-  padding-block:var(--section-gap);
-  background:#fffefa;color:#112e25;outline:none;overflow:hidden;border-top:1px solid #e7ddc9;
+  padding-block:var(--section-gap) calc(var(--section-pad) - (var(--bar) - 44px)/2);
+  background:var(--paper);color:#112e25;outline:none;overflow:hidden;
 }
 .styling button{color:inherit}
 .styling button:focus-visible{outline:2px solid #af7d37;outline-offset:-2px}
