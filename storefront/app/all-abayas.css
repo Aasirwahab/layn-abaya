@@ -1,6 +1,6 @@
 .arc{
   --card:min(25.5vw,40.5svh);--edge:var(--gutter);
-  min-height:calc(100svh - var(--strip));display:flex;flex-direction:column;
+  min-height:100svh;display:flex;flex-direction:column;
   background:#fffdf8;color:#102e26;overflow:hidden;position:relative;
   padding:var(--section-pad) 0 var(--section-gap);
 }

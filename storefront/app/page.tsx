@@ -369,11 +369,8 @@ export default function Preview(){
     <MoodsMemo looks={looks} viewLook={viewLook} ready={ready} intro={intro}/>
     <StyleLookMemo looks={looks} selected={selected} intro={intro} add={add} saved={saved} save={save}/>
     <GalleryMemo intro={intro}/>
-    <AnnouncementMemo/>
     <AllAbayasMemo intro={intro} save={save} saved={saved} add={add} request={arcRequest}/>
-    <AnnouncementMemo/>
     <RailMemo intro={intro} save={save} saved={saved} add={add} request={railRequest}/>
-    <AnnouncementMemo/>
     <ReelsMemo intro={intro} save={save} saved={saved} add={add} request={filmRequest}/>
     <AnnouncementMemo/>
     <dialog ref={dialog} aria-label={panel} onClose={()=>setPanel('')} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>

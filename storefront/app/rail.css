@@ -1,7 +1,7 @@
 .layn-rail{
  position:relative;isolation:isolate;overflow:hidden;color:#112e25;
  background:linear-gradient(174deg,#fffefa 56%,#efebe2 85%,#fffcf7);
- height:calc(100svh - var(--strip));min-height:480px
+ height:100svh;min-height:480px
 }
 .rail-title{position:absolute;right:var(--gutter);top:var(--section-pad);text-align:right;pointer-events:none;z-index:1}
 .rail-title>div{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#866231;font-weight:bold}

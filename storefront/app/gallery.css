@@ -1,6 +1,6 @@
 .gallery{
   position:relative;isolation:isolate;overflow:hidden;color:#fff8eb;
-  height:calc(100svh - var(--strip));min-height:340px;
+  height:100svh;min-height:340px;
   background:radial-gradient(ellipse at 48% 48%,#71451e 0%,#302217 42%,#0f0b09 83%);
   --edge:var(--gutter);font-size:clamp(13px,1.05vw,20px);
 }
